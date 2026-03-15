@@ -39,6 +39,7 @@ function create( diy ) {
 	diy.transparentFaces = false;
 	diy.variableSizedFaces = false;
 	diy.customPortraitHandling = true;
+	diy.setCornerRadius(15);
 
 	// Front Side Card Art
 	portraits[0] = new DefaultPortrait( diy, 'upgrade-front' );
@@ -109,6 +110,7 @@ function createInterface( diy, editor ) {
 	upgradeItems[14] = ListItem( 'cargo', @xw-upgrade-cargo );
 	upgradeItems[15] = ListItem( 'modification', @xw-upgrade-modification );
 	upgradeItems[16] = ListItem( 'title', @xw-upgrade-title );
+	upgradeItems[17] = ListItem( 'rebelpilot', @xw-upgrade-rebelpilot );
 	typeBox = comboBox( upgradeItems );
 	bindings.add( 'UpgradeType', typeBox, [0,1] );
 

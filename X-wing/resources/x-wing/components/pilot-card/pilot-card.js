@@ -105,6 +105,8 @@ function create( diy ) {
 	$CustomReinforceAction = #xw-pilot-custom-reinforce;
 	$CustomReloadAction = #xw-pilot-custom-reload;
 	$CustomJamAction = #xw-pilot-custom-jam;
+	$CustomProtectAction = #xw-pilot-custom-protect;
+	$CustomRecuperateAction = #xw-pilot-custom-recuperate;
 	$CustomUpgrade1 = #xw-pilot-custom-upgrade-1;
 	$CustomUpgrade2 = #xw-pilot-custom-upgrade-2;
 	$CustomUpgrade3 = #xw-pilot-custom-upgrade-3;
@@ -301,6 +303,10 @@ function createInterface( diy, editor ) {
 	bindings.add( 'CustomReloadAction', customReloadCheckbox, [0,2] );
 	customJamCheckbox = checkBox( @xw-action-jam );
 	bindings.add( 'CustomJamAction', customJamCheckbox, [0,2] );
+	customRecuperateCheckbox = checkBox( @xw-action-recuperate );
+	bindings.add( 'CustomRecuperateAction', customRecuperateCheckbox, [0,2] );
+	customProtectCheckbox = checkBox( @xw-action-protect );
+	bindings.add( 'CustomProtectAction', customProtectCheckbox, [0,2] );
 	
 	upgradeItems = [];
 	upgradeItems[0] = ListItem( '-', '-' );
@@ -411,7 +417,8 @@ function createInterface( diy, editor ) {
 	customPanel.place( customFocusCheckbox, '', customLockCheckbox, '', customRollCheckbox, 'wrap' );
 	customPanel.place( customBoostCheckbox, '', customEvadeCheckbox, '', customCloakCheckbox, 'wrap' );
 	customPanel.place( customSlamCheckbox,  '', customArcCheckbox, '', customCoordinateCheckbox, 'wrap' );
-	customPanel.place( customReinforceCheckbox, '', customReloadCheckbox, '', customJamCheckbox, 'wrap para' );
+	customPanel.place( customReinforceCheckbox, '', customReloadCheckbox, '', customJamCheckbox, 'wrap' );
+	customPanel.place( customProtectCheckbox, '', customRecuperateCheckbox, 'wrap para' );
 	customPanel.place( separator(), 'span, growx, wrap para' );
 	customPanel.place( @xw-upgrades, 'wrap' );
 	customPanel.place( customUpgradeBox1, 'wmin 100', customUpgradeBox2, 'wmin 100', customUpgradeBox3, 'wmin 100, wrap' );
@@ -449,6 +456,8 @@ function createInterface( diy, editor ) {
 				customReinforceCheckbox.setEnabled(false);
 				customReloadCheckbox.setEnabled(false);
 				customJamCheckbox.setEnabled(false);
+				customProtectCheckbox.setEnabled(false);
+				customRecuperateCheckbox.setEnabled(false);
 				customUpgradeBox1.setEnabled(false);
 				customUpgradeBox2.setEnabled(false);
 				customUpgradeBox3.setEnabled(false);
@@ -479,6 +488,8 @@ function createInterface( diy, editor ) {
 				customReinforceCheckbox.setEnabled(true);
 				customReloadCheckbox.setEnabled(true);
 				customJamCheckbox.setEnabled(true);
+				customProtectCheckbox.setEnabled(true);
+				customRecuperateCheckbox.setEnabled(true);
 				customArcCheckbox.setEnabled(true);
 				customUpgradeBox1.setEnabled(true);
 				customUpgradeBox2.setEnabled(true);
@@ -810,6 +821,8 @@ function paintFront( g, diy, sheet ) {
 			if( $$CustomReinforceAction.yesNo ) { actions.push( 'reinforce' ); }
 			if( $$CustomReloadAction.yesNo ) { actions.push( 'reload' ); }
 			if( $$CustomJamAction.yesNo ) { actions.push( 'jam' ); }
+			if( $$CustomProtectAction.yesNo ) { actions.push( 'protect' ); }
+			if( $$CustomRecuperateAction.yesNo ) { actions.push( 'recuperate' ); }
 		} else {
 			actions = getShipStat( $ShipType, 'actions' ).split( ',' );		
 		}
@@ -964,6 +977,8 @@ function paintFront( g, diy, sheet ) {
 		if( $$CustomReinforceAction.yesNo ) { actions.push( 'reinforce' ); }
 		if( $$CustomReloadAction.yesNo ) { actions.push( 'reload' ); }
 		if( $$CustomJamAction.yesNo ) { actions.push( 'jam' ); }
+		if( $$CustomProtectAction.yesNo ) { actions.push( 'protect' ); }
+		if( $$CustomRecuperateAction.yesNo ) { actions.push( 'recuperate' ); }
 	} else {
 		actions = getShipStat( $ShipType, 'actions' ).split( ',' );		
 	}	
@@ -1046,6 +1061,8 @@ function onClear() {
 	$CustomReinforceAction = 'no';
 	$CustomReloadAction = 'no';
 	$CustomJamAction = 'no';
+	$CustomProtectAction = 'no';
+	$CustomRecuperateAction = 'no';
 	$CustomUpgrade1 = '-';
 	$CustomUpgrade2 = '-';
 	$CustomUpgrade3 = '-';

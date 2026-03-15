@@ -119,16 +119,19 @@ function XwingObject() {
 
 		box.setStyleForTag('icon',iconStyle);
 		
+		box.setReplacementForTag( 'arc', '<icon>a</icon>');
 		box.setReplacementForTag( 'focus', '<icon>f</icon>');
 		box.setReplacementForTag( 'evade', '<icon>e</icon>');
 		box.setReplacementForTag( 'boost', '<icon>b</icon>');
 		box.setReplacementForTag( 'roll', '<icon>r</icon>');
 		box.setReplacementForTag( 'lock', '<icon>l</icon>');
 		box.setReplacementForTag( 'cloak', '<icon>k</icon>');
+		box.setReplacementForTag( 'protect', '<icon>P</icon>');
 		box.setReplacementForTag( 'slam', '<icon>s</icon>');
-		box.setReplacementForTag( 'arc', '<icon>R</icon>');
+		box.setReplacementForTag( 'rotate', '<icon>R</icon>');
 		box.setReplacementForTag( 'reinforce', '<icon>i</icon>');
 		box.setReplacementForTag( 'recover', '<icon>v</icon>');
+		box.setReplacementForTag( 'recuperate', '<icon>/</icon>');
 		box.setReplacementForTag( 'coordinate', '<icon>o</icon>');
 		box.setReplacementForTag( 'jam', '<icon>j</icon>');
 		box.setReplacementForTag( 'hit', '<icon>d</icon>');
@@ -157,7 +160,7 @@ function XwingObject() {
 		box.setReplacementForTag( 'system', '<icon>S</icon>');
 		box.setReplacementForTag( 'team', '<icon>T</icon>');
 		box.setReplacementForTag( 'elite', '<icon>E</icon>');
-		box.setReplacementForTag( 'torpedo', '<icon>P</icon>');
+		box.setReplacementForTag( 'torpedo', '<icon>O</icon>');
 		box.setReplacementForTag( 'turret', '<icon>U</icon>');
 		box.setReplacementForTag( 'hardpoint', '<icon>H</icon>');
 		box.setReplacementForTag( 'team', '<icon>T</icon>');
@@ -168,6 +171,7 @@ function XwingObject() {
 		box.setReplacementForTag( 'modification', '<icon>m</icon>');
 		box.setReplacementForTag( 'title', '<icon>t</icon>');
 		box.setReplacementForTag( 'reload', '<icon>=</icon>');
+		box.setReplacementForTag( 'rebelpilot', '<icon>x</icon>');
 		
 		shipStyle = new TextStyle(
 			FAMILY,		this.shipFamily,
@@ -220,7 +224,7 @@ function XwingObject() {
 		box.setReplacementForTag( 'tiestriker', '<ship>T</ship>');
 		box.setReplacementForTag( 'uwing', '<ship>u</ship>');
 		box.setReplacementForTag( 'tieaggressor', '<ship>A</ship>');
-		box.setReplacementForTag( 'scurrg', '<ship>G</ship>');
+		box.setReplacementForTag( 'scurrg', '<ship>H</ship>');
 		box.setReplacementForTag( 'auzituck', '<ship>n</ship>');
 		box.setReplacementForTag( 'sheatipede', '<ship>%</ship>');
 		box.setReplacementForTag( 'starwing', '<ship>&</ship>');
@@ -345,16 +349,19 @@ function XwingObject() {
 	this.textToIconChar = function textToIconChar( text ) {
 		iconChar = 'f';
 		switch( String( text ) ) {
+		    case 'arc': iconChar = 'a'; break;
 		    case 'focus': iconChar = 'f'; break;
 		    case 'evade': iconChar = 'e'; break;
 		    case 'boost': iconChar = 'b'; break;
 		    case 'roll': iconChar = 'r'; break;
 		    case 'lock': iconChar = 'l'; break;
 		    case 'cloak': iconChar = 'k'; break;
+		    case 'protect': iconChar = 'P'; break;
 		    case 'slam': iconChar = 's'; break;
-		    case 'arc': iconChar = 'R'; break;
+		    case 'rotate': iconChar = 'R'; break;
 		    case 'reinforce': iconChar = 'i'; break;
 		    case 'recover': iconChar = 'v'; break;
+		    case 'recuperate': iconChar = '/'; break;
 		    case 'coordinate': iconChar = 'o'; break;
 		    case 'jam': iconChar = 'j'; break;
 		    case 'hit': iconChar = 'd'; break;
@@ -383,7 +390,7 @@ function XwingObject() {
 		    case 'system': iconChar = 'S'; break;
 		    case 'team': iconChar = 'T'; break;
 		    case 'elite': iconChar = 'E'; break;
-		    case 'torpedo': iconChar = 'P'; break;
+		    case 'torpedo': iconChar = 'O'; break;
 		    case 'turret': iconChar = 'U'; break;
 		    case 'hardpoint': iconChar = 'H'; break;
 		    case 'team': iconChar = 'T'; break;
@@ -394,6 +401,7 @@ function XwingObject() {
 		    case 'modification': iconChar = 'm'; break;
 		    case 'title': iconChar = 't'; break;
 		    case 'reload': iconChar = '='; break;
+		    case 'rebelpilot': iconChar = 'x'; break;
 		}		
 		return iconChar;
 	};
@@ -442,7 +450,7 @@ function XwingObject() {
 			case 'tiestriker': iconChar = 'T'; break;
 			case 'uwing': iconChar = 'u'; break;
 			case 'tieaggressor': iconChar = 'A'; break;
-			case 'scurrg': iconChar = 'G'; break;
+			case 'scurrg': iconChar = 'H'; break;
 			case 'auzituck': iconChar = 'n'; break;
 			case 'sheatipede': iconChar = '%'; break;
 			case 'starwing': iconChar = '&'; break;
